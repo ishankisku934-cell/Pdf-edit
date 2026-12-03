@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -659,13 +660,21 @@
             blankW = Math.max(avgW, avgH); blankH = Math.min(avgW, avgH);
         }
 
-        // UNCHANGED MATRIX REARRANGER ENGINE (WITH X LOGIC)
+        // UNCHANGED MATRIX REARRANGER ENGINE (WITH 2*ROW*COL BLANK PAGE LOGIC)
         const M = cols; 
         const N = rows; 
         const T = totalOriginalPages; 
         
         const copies = M * N; 
-        const X = Math.ceil(T / copies) * copies;
+        const doubleCopies = 2 * copies;
+        const divVal = T / doubleCopies;
+        let blankPagesToAdd = 0;
+        if (!Number.isInteger(divVal)) {
+            const intVal = Math.floor(divVal);
+            const b = Math.round(doubleCopies * (divVal - intVal));
+            blankPagesToAdd = doubleCopies - b;
+        }
+        const X = T + blankPagesToAdd;
         const G = X / copies;
         const blockSize = copies / N; 
         
